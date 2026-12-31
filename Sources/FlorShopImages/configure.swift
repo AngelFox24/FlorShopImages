@@ -10,6 +10,5 @@ public func configure(_ app: Application) async throws {
     try app.configLogger()
     app.databases.use(try app.getFactory(), as: app.getDatabaseID())
     app.migrations.add(CreateImage())
-    try await app.autoMigrate()
     try routes(app)
 }

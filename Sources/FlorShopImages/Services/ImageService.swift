@@ -21,7 +21,6 @@ struct ImageService {
         let fileManager = FileManager.default
         let filePath = self.basePath + "/" + id.uuidString + ".jpg"
         let result = fileManager.fileExists(atPath: filePath)
-        print("Se esta verificado que exista la imagen: \(result) file: \(filePath)")
         return result
     }
     func getPathById(imageCic: String) -> String {
@@ -33,7 +32,6 @@ struct ImageService {
         let fileManager = FileManager.default
         let filePath = self.basePath + "/" + imageCic + ".jpg"
         let result = fileManager.fileExists(atPath: filePath)
-        print("Se esta verificado que exista la imagen: \(result) file: \(filePath)")
         return result
     }
     func createFile(imageCic: String, imageData: Data) throws {
@@ -42,7 +40,6 @@ struct ImageService {
         do {
             try fileManager.createDirectory(atPath: self.basePath + "/", withIntermediateDirectories: true, attributes: nil)
         } catch {
-            print("Error al crear el directorio de imágenes: \(error)")
             throw Abort(.badRequest, reason: "Error al crear el directorio de imágenes: \(error)")
         }
         // Escribir los datos de la imagen en el archivo
